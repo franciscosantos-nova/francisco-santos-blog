@@ -1,0 +1,60 @@
+/* Shared responsive rules for blog post bodies.
+   Posts embed raw HTML (card grids, tables, SVG diagrams) written once per
+   post; these rules patch all of them for mobile from one place instead of
+   editing every post. Scoped to .post-content, the markdown body wrapper. */
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Tables: scroll horizontally instead of squashing columns unreadably. */
+.post-content table {
+  min-width: 560px;
+}
+
+/* SVG diagrams: let them scroll horizontally at a legible size instead of
+   shrinking their embedded text to an unreadable size. The three widths
+   below match every diagram's viewBox convention (1200/900/600 units wide),
+   so this also covers diagrams added to future posts without further edits. */
+.post-content figure {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-content svg[viewBox^="0 0 1200"] {
+  min-width: 720px;
+}
+
+.post-content svg[viewBox^="0 0 900"] {
+  min-width: 540px;
+}
+
+.post-content svg[viewBox^="0 0 600"] {
+  min-width: 360px;
+}
+
+/* Multi-column card grids: stack into one column on narrow screens. */
+@media (max-width: 640px) {
+  .post-content div[style^="display:grid;grid-template-columns:"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Dark stat callouts (a big nowrap number/label next to a sentence): let the
+   label wrap and drop to its own line instead of overflowing on narrow
+   screens. */
+@media (max-width: 480px) {
+  .post-content
+    div[style^="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex"] {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .post-content
+    div[style^="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex"]
+    > div[style*="white-space:nowrap"] {
+    white-space: normal;
+  }
+}

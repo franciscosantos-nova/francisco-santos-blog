@@ -58,6 +58,9 @@ def _post_body(post: Post) -> rx.Component:
         else None,
         rx.markdown(
             post.content,
+            use_math=False,
+            use_katex=False,
+            class_name="post-content",
             component_map={
                 "img": lambda value: rx.image(
                     value,

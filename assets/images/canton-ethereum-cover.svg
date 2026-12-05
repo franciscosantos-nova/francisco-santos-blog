@@ -1,0 +1,36 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+
+  <!-- left: an open, visible chain of blocks (Ethereum / public) -->
+  <g>
+    <rect x="60" y="250" width="130" height="130" rx="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+    <rect x="125" y="305" width="20" height="20" fill="#1E3A8A"/>
+    <line x1="190" y1="315" x2="230" y2="315" stroke="#9094A0" stroke-width="3"/>
+
+    <rect x="230" y="250" width="130" height="130" rx="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+    <rect x="295" y="305" width="20" height="20" fill="#1E3A8A"/>
+    <line x1="360" y1="315" x2="400" y2="315" stroke="#9094A0" stroke-width="3"/>
+
+    <rect x="400" y="250" width="130" height="130" rx="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+    <rect x="465" y="305" width="20" height="20" fill="#1E3A8A"/>
+    <line x1="530" y1="315" x2="570" y2="315" stroke="#9094A0" stroke-width="3"/>
+
+    <rect x="570" y="250" width="130" height="130" rx="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+    <rect x="635" y="305" width="20" height="20" fill="#1E3A8A"/>
+  </g>
+
+  <!-- transition line toward the sealed side -->
+  <path d="M700 315 H792" stroke="#9094A0" stroke-width="3"/>
+  <path d="M792 315 L778 307 M792 315 L778 323" stroke="#9094A0" stroke-width="3" fill="none"/>
+
+  <!-- right: a single sealed vault (Canton / private) -->
+  <g>
+    <rect x="820" y="165" width="320" height="300" rx="28" fill="#1E3A8A"/>
+    <line x1="860" y1="420" x2="1000" y2="420" stroke="#EEF2FC" stroke-width="10" opacity="0.3"/>
+    <line x1="860" y1="400" x2="1080" y2="400" stroke="#EEF2FC" stroke-width="10" opacity="0.3"/>
+    <path d="M940 300 A40 40 0 0 1 1020 300" fill="none" stroke="#EEF2FC" stroke-width="12" opacity="0.9"/>
+    <rect x="915" y="295" width="150" height="100" rx="14" fill="#EEF2FC" opacity="0.9"/>
+    <circle cx="990" cy="340" r="12" fill="#1E3A8A"/>
+    <rect x="984" y="340" width="12" height="28" rx="4" fill="#1E3A8A"/>
+  </g>
+</svg>

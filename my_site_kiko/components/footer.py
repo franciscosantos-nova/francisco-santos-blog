@@ -46,7 +46,11 @@ def footer() -> rx.Component:
         max_width=Spacing.page_max_width,
         margin="0 auto",
         padding_x=Spacing.page_padding_x,
-        padding_y="2.5rem",
+        padding_top="2.5rem",
+        # Extra bottom clearance on mobile/tablet so the fixed "Built with
+        # Reflex" badge (bottom-right, ~1rem from the edges) never sits on
+        # top of the last line of content.
+        padding_bottom=bp("4.5rem", "4.5rem", "2.5rem"),
         border_top=BORDER,
         margin_top=Spacing.section_gap,
     )

@@ -31,7 +31,7 @@ app = rx.App(
         "background_color": Color.bg,
         "color": Color.text,
     },
-    stylesheets=[GOOGLE_FONT_STYLESHEET],
+    stylesheets=[GOOGLE_FONT_STYLESHEET, "post-content.css"],
 )
 # This site has no State anywhere, so it never needs a live backend
 # connection -- but Reflex's default "Overlay" app-wrap still renders a
