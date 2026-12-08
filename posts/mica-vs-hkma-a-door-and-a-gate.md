@@ -97,9 +97,9 @@ That's a door. The rules are public, the price of entry is known, and
 anyone who meets them can walk in. Many have: as of 1 September 2026,
 39 EMTs had been issued under MiCA, and zero ARTs.
 
-<div style="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex;align-items:center;gap:1.25rem;">
-  <div style="font-size:2.2rem;font-weight:700;color:#FFFFFF;white-space:nowrap;">39 / 0</div>
-  <div style="font-size:0.92rem;color:#DCE4F7;">e-money tokens issued under MiCA versus asset-referenced tokens, as of 1 September 2026. The door is open, and it's e-money that's walking through it.</div>
+<div class="stat-callout">
+  <div class="stat-callout-number" style="font-size:2.2rem;">39 / 0</div>
+  <div class="stat-callout-label">e-money tokens issued under MiCA versus asset-referenced tokens, as of 1 September 2026. The door is open, and it's e-money that's walking through it.</div>
 </div>
 
 The rulebook isn't finished. MiCA is under review, and the Commission
@@ -289,9 +289,9 @@ That's the opportunity hidden inside the gate. Hong Kong kept issuing
 in the hands of a few banks, but left plenty of room for everyone
 building on top of them: payment platforms, wallets, merchant tools.
 
-<div style="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex;align-items:center;gap:1.25rem;">
-  <div style="font-size:1.6rem;font-weight:700;color:#FFFFFF;white-space:nowrap;">EU · Compete to issue<br/>HK · Compete to connect</div>
-  <div style="font-size:0.92rem;color:#DCE4F7;">In Europe, a fintech can try to become the issuer. In Hong Kong, the smarter move is to become the rails.</div>
+<div class="stat-callout">
+  <div class="stat-callout-number" style="font-size:1.6rem;">EU · Compete to issue<br/>HK · Compete to connect</div>
+  <div class="stat-callout-label">In Europe, a fintech can try to become the issuer. In Hong Kong, the smarter move is to become the rails.</div>
 </div>
 
 ## 5. The Taleb Test

@@ -73,9 +73,9 @@ where large orders aren't displayed to the public before they're
 executed, so big investors can buy or sell without moving the market
 against themselves.
 
-<div style="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex;align-items:center;gap:1.25rem;">
-  <div style="font-size:2.2rem;font-weight:700;color:#FFFFFF;white-space:nowrap;">&gt;50%</div>
-  <div style="font-size:0.92rem;color:#DCE4F7;">of all US stock trading in 2025 happened away from public exchanges — the first time dark pools and private venues passed half the market. Wall Street already pays for privacy every single day.</div>
+<div class="stat-callout">
+  <div class="stat-callout-number" style="font-size:2.2rem;">&gt;50%</div>
+  <div class="stat-callout-label">of all US stock trading in 2025 happened away from public exchanges — the first time dark pools and private venues passed half the market. Wall Street already pays for privacy every single day.</div>
 </div>
 
 So the question was never whether institutions want privacy on a
@@ -234,9 +234,9 @@ Macau. Both matter, but they don't tell you which is bigger.
 
 One measure is a bit more comparable: fees.
 
-<div style="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex;align-items:center;gap:1.25rem;">
-  <div style="font-size:2.2rem;font-weight:700;color:#FFFFFF;white-space:nowrap;">~42%</div>
-  <div style="font-size:0.92rem;color:#DCE4F7;">of all fees across the blockchains tracked by Messari in Q1 2026 were generated on Canton — more than any other network. Whatever you think of Canton, institutions are paying to use it.</div>
+<div class="stat-callout">
+  <div class="stat-callout-number" style="font-size:2.2rem;">~42%</div>
+  <div class="stat-callout-label">of all fees across the blockchains tracked by Messari in Q1 2026 were generated on Canton — more than any other network. Whatever you think of Canton, institutions are paying to use it.</div>
 </div>
 
 ## Ethereum's Response: Privacy, Proven in Public

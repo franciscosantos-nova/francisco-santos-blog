@@ -35,26 +35,54 @@ body {
   min-width: 360px;
 }
 
-/* Multi-column card grids: stack into one column on narrow screens. */
+/* Multi-column card grids: stack into one column on narrow screens.
+   Matched with a `contains` selector, not `starts-with`, because the browser
+   re-serializes the inline `style` attribute (e.g. "display:grid" becomes
+   "display: grid") — an exact-prefix match silently never fires. Both
+   spacings are listed so this still works regardless of how a given
+   renderer normalizes it. */
 @media (max-width: 640px) {
-  .post-content div[style^="display:grid;grid-template-columns:"] {
+  .post-content div[style*="display:grid"],
+  .post-content div[style*="display: grid"] {
     grid-template-columns: 1fr !important;
   }
 }
 
-/* Dark stat callouts (a big nowrap number/label next to a sentence): let the
-   label wrap and drop to its own line instead of overflowing on narrow
-   screens. */
+/* Dark stat callouts (a big number/label next to a sentence): a shared class
+   instead of a repeated inline style, so the mobile override below is a
+   normal CSS rule rather than a selector trying to match a browser-mutated
+   inline style attribute (which doesn't work — see the grid rule above).
+   Markup: <div class="stat-callout"><div class="stat-callout-number"
+   style="font-size:2.2rem">...</div><div class="stat-callout-label">...
+   </div></div> — font-size stays inline since it varies per post. */
+.post-content .stat-callout {
+  background: #1e3a8a;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75em 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.post-content .stat-callout-number {
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.post-content .stat-callout-label {
+  font-size: 0.92rem;
+  color: #dce4f7;
+}
+
 @media (max-width: 480px) {
-  .post-content
-    div[style^="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex"] {
+  .post-content .stat-callout {
     flex-wrap: wrap;
     row-gap: 0.5rem;
   }
 
-  .post-content
-    div[style^="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex"]
-    > div[style*="white-space:nowrap"] {
+  .post-content .stat-callout-number {
     white-space: normal;
   }
 }

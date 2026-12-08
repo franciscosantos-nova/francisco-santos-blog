@@ -91,9 +91,9 @@ the boring, safe corner of crypto, with US government debt paying
 around 5%. On paper, a crypto sell-off should have pushed money into
 RWAs, not frozen them.
 
-<div style="background:#1E3A8A;border-radius:12px;padding:1.25rem 1.5rem;margin:1.75em 0;display:flex;align-items:center;gap:1.25rem;">
-  <div style="font-size:1.6rem;font-weight:700;color:#FFFFFF;white-space:nowrap;">Not on the chart</div>
-  <div style="font-size:0.92rem;color:#DCE4F7;">The most important number of 2026 isn't AUM — it's who's buying. The people tokenizing T-bills this year were still mostly people already in crypto.</div>
+<div class="stat-callout">
+  <div class="stat-callout-number" style="font-size:1.6rem;">Not on the chart</div>
+  <div class="stat-callout-label">The most important number of 2026 isn't AUM — it's who's buying. The people tokenizing T-bills this year were still mostly people already in crypto.</div>
 </div>
 
 Funds, trading firms and protocols use tokenized T-bills as a place to
