@@ -7,12 +7,25 @@ cover: "/images/rwa2026.jpg"
 slug: "rwa-in-2026-big-growth-few-owners"
 ---
 
+> **Update, December 24:** Two weeks after publishing this, I have to
+> correct myself. I wrote that RWAs "rose and stalled with crypto."
+> They didn't. Crypto lost more than 40% of its value in 2026, while
+> tokenized assets kept growing.
+>
+> The growth did pause from mid-October. But even the largest crypto
+> theft ever, $6.3 billion from Binance on October 29, didn't bring the
+> market down. And in early December, when quantum fears knocked
+> Bitcoin down about 30% in three days, RWAs didn't fall. That was bet
+> number five, and it had already happened when I wrote it, so I'm not
+> counting it as a win.
+
 If we had to guess which country holds the most tokenized US Treasuries
 outside the US itself, we would probably say Switzerland, Singapore, or
-some other financial hub. We'd be wrong. By mid-2026, wallets linked to
-Portugal — my country, better known as Cristiano Ronaldo's country —
-held almost one-fifth of all geolocated tokenized US government debt.
-Americans held about half of that.
+some other financial hub. We'd be wrong. By mid-2026, Italy held 29.9%
+of all geolocated tokenized US government debt, more than any other
+country. Portugal — my country, better known as Cristiano Ronaldo's
+country — came second, holding almost one-fifth. Americans held about
+half of that. (Source: Chainalysis, July 1, 2026.)
 
 If we look at Japan instead, more people there hold these tokens than
 anywhere else in the world. Together, they own almost nothing.
@@ -88,12 +101,12 @@ pulled billions out of Bitcoin and Ether funds through November.
 
 But that is a bit surprising. Tokenized Treasuries are supposed to be
 the boring, safe corner of crypto, with US government debt paying
-around 5%. On paper, a crypto sell-off should have pushed money into
-RWAs, not frozen them.
+just under 4%. On paper, a crypto sell-off should have pushed money
+into RWAs, not frozen them.
 
 <div class="stat-callout">
   <div class="stat-callout-number" style="font-size:1.6rem;">Not on the chart</div>
-  <div class="stat-callout-label">The most important number of 2026 isn't AUM — it's who's buying. The people tokenizing T-bills this year were still mostly people already in crypto.</div>
+  <div class="stat-callout-label">The most important number of 2026 isn't AUM — it's who's buying. My read is that the people tokenizing T-bills this year were still mostly people already in crypto.</div>
 </div>
 
 Funds, trading firms and protocols use tokenized T-bills as a place to
@@ -108,8 +121,7 @@ value at $35.4 billion and on-chain value at $39.6 billion. RWA.xyz
 counts around $40 billion that can move freely between wallets, and
 more than $450 billion if you include assets that are only recorded on
 a blockchain. I use DefiLlama's Active AUM throughout this post. The
-exact number matters less than the direction, and every tracker shows
-the same shape.
+exact number matters less than the direction.
 
 ## 2. What Actually Got Tokenized
 
@@ -237,10 +249,10 @@ half a billion dollars.
 
 The name at the top is not American. Spiko, a Paris startup founded in
 2023, started the year managing about half a billion dollars in
-tokenized funds. By December it had $3.4 billion, more than any other
-platform on the list. What it sells the most is money market funds
-holding short-term European and US government debt, regulated in
-finance and moved onto a blockchain. In October it raised a Series B
+tokenized funds. By December 6, it had $3.4 billion, more than any
+other platform on the list. What it sells the most is money market
+funds holding short-term European and US government debt, regulated
+in France and moved onto a blockchain. In October it raised a Series B
 to take on BlackRock directly in tokenized cash funds.
 
 Spiko was not alone. Franklin Templeton more than tripled, and
@@ -251,8 +263,8 @@ on-chain private credit, had a good year right up until it didn't. It
 grew until September, then lost almost a third of its value in a few
 weeks. Maple lends mostly to crypto firms, against Bitcoin and Ether.
 When crypto fell in October, borrowers pulled back, lenders pulled
-out, and a safe 5% from a tokenized T-bill suddenly looked better than
-a riskier 5% from a crypto loan.
+out, and just under 4% from a tokenized T-bill suddenly looked better
+than a riskier 5% from a crypto loan.
 
 A third of the market sits outside the top ten, as it did in January.
 For a market this young, that is healthy. The winners have not been
@@ -363,9 +375,9 @@ The most important number in 2027 won't be any of these charts. I will
 be looking for who owns these tokens. This year, RWAs rose and stalled
 with crypto, because their buyers still mostly came from crypto.
 
-The real sign of maturity would be RWAs growing faster than crypto, or
-holding up when it falls. That is the day this market becomes what it
-claims to be.
+By that test, 2026 was a better year than I first gave it credit for.
+The open question is who owns these tokens, and whether they stay when
+crypto recovers and riskier yields look attractive again.
 
 Until then, Portugal holds more on-chain US debt than America does.
 And I'll keep counting.
