@@ -11,6 +11,7 @@ import reflex as rx
 
 from ..components.layout import page_shell
 from ..theme import Color, RADIUS_MD, Spacing
+from ..utils.images import display_cover
 from ..utils.posts import Post
 
 
@@ -47,7 +48,7 @@ def _post_body(post: Post) -> rx.Component:
             margin_bottom="2rem",
         ),
         rx.image(
-            src=post.cover,
+            src=display_cover(post),
             width="100%",
             max_height="420px",
             object_fit="cover",

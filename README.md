@@ -9,12 +9,14 @@ RWA tokenization and on-chain finance.
 my_site_kiko/
   config.py          site identity, tagline, social links, email
   theme.py            colors, fonts, spacing (single source of design truth)
+  seo.py              title, description, canonical and social tags per page
   data/
     journey.py         journey timeline milestones
     projects.py          project cards shown on /projects
     rwa_scorecard.py      loads data/rwa_scorecard.json at compile time
   utils/
     posts.py            loads & parses /posts/*.md
+    images.py           paths of the generated cover and preview images
   components/
     navbar.py, footer.py, layout.py
     post_card.py, timeline_item.py, project_card.py
@@ -26,11 +28,13 @@ my_site_kiko/
 assets/
   profile.jpg           placeholder — replace with a real photo
   images/                post cover images go here
+  _redirects             Cloudflare Pages redirects
+  robots.txt
 data/
   rwa_scorecard.json    static snapshot copied in from the rwa-oracle-scorecard
                          repo's `python -m scorecard_data.export_snapshot`
 scripts/
-  add_redirects.py       prepends Cloudflare redirect rules after export
+  build_site.py          builds and checks the static site for deployment
 ```
 
 ## Running locally
@@ -86,7 +90,14 @@ blocks, images (`![alt](/images/foo.jpg)`), and raw HTML — including
 Put the cover image at `assets/images/my-new-post-cover.jpg` and reference
 it as `/images/my-new-post-cover.jpg` (Reflex serves everything under
 `assets/` from the site root). No code changes needed — the post appears
-automatically on `/posts` and `/`, sorted newest first by `date`.
+automatically on `/posts` and `/`, sorted newest first by `date`, and in the
+sitemap.
+
+The title, excerpt and cover are also used for search results and link
+previews. The cover can be any size or format: the build makes a 1200x630 JPG
+under 300 KB for previews and, for covers over 300 KB, a compressed version at
+most 1600px wide for the site.
+Images that no page uses are not deployed.
 
 ## Adding a journey milestone
 
@@ -158,25 +169,27 @@ Follow the CLI prompts to pick an app name and region. Subsequent
 ## Deploying to Cloudflare Pages (free, static)
 
 This site has no server-side state/events that need a live backend, so it's
-exported as a static SPA build and hosted for free on Cloudflare Pages at
-https://francisco-santos-blog.pages.dev.
+exported as static HTML, one prerendered file per route, and hosted for free on
+Cloudflare Pages at https://francisco-santos-blog.pages.dev.
 
 ```bash
-# 1. Export a static production build
-reflex export --frontend-only --no-zip --no-ssr --env prod
+# Once per machine, to render SVG covers:
+playwright install chromium
 
-# 2. Remove the generated 404.html — it's byte-identical to index.html, and
-#    its presence disables Cloudflare Pages' automatic SPA fallback (direct
-#    loads of routes like /posts would 404 instead of serving the app).
-rm .web/build/client/404.html .web/build/client/404.html.gz
+# 1. Build. Fails, leaving nothing to deploy, if any page is empty or is
+#    missing its title, description, canonical or social tags.
+python scripts/build_site.py
 
-# 3. Prepend our /dashboards -> /projects redirects to the generated
-#    _redirects file (must come before its own catch-all SPA fallback rule).
-python scripts/add_redirects.py
-
-# 4. Deploy (first time: `wrangler pages project create francisco-santos-blog`)
+# 2. Deploy (first time: `wrangler pages project create francisco-santos-blog`)
 npx wrangler pages deploy .web/build/client --project-name=francisco-santos-blog --branch=main
 ```
+
+Don't run `reflex export --no-ssr`: it turns prerendering off, and crawlers then
+see an empty page. Don't delete `404.html` either: without it, Cloudflare
+answers unknown URLs with the home page and status 200.
+
+To preview the build exactly as Cloudflare serves it:
+`npx wrangler pages dev .web/build/client`
 
 Requires `npx wrangler login` once per machine (Cloudflare account, free tier).
 

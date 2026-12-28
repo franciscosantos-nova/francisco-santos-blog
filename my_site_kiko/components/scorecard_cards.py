@@ -321,4 +321,6 @@ def question_detail_card(question: dict) -> rx.Component:
         border_radius=RADIUS_MD,
         padding="1.5rem",
         background=Color.bg,
+        # Reasons can contain long URLs, which would push the card off a phone.
+        overflow_wrap="anywhere",
     )

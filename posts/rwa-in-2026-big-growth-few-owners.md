@@ -1,7 +1,7 @@
 ---
 title: "RWA in 2026: Big Growth, Few Owners"
 date: 2026-12-08
-excerpt: "Portugal holds more on-chain US Treasuries than America does, and the market stopped growing the same month crypto did. Here's 2026 in four charts: what got tokenized, who owns it, where it lives, and five bets for 2027."
+excerpt: "Portugal holds more on-chain US Treasuries than America does, and the market grew 69% in a year when crypto fell more than 40%."
 tags: ["RWA", "tokenization", "markets", "crypto"]
 cover: "/images/rwa2026.jpg"
 slug: "rwa-in-2026-big-growth-few-owners"
@@ -372,8 +372,9 @@ dear Praia da Rocha.
 ## The One That Matters Most
 
 The most important number in 2027 won't be any of these charts. I will
-be looking for who owns these tokens. This year, RWAs rose and stalled
-with crypto, because their buyers still mostly came from crypto.
+be looking for who owns these tokens. This year, RWAs grew while
+crypto fell, even though many of their buyers still came from crypto.
+Then, in mid-October, the growth stopped.
 
 By that test, 2026 was a better year than I first gave it credit for.
 The open question is who owns these tokens, and whether they stay when

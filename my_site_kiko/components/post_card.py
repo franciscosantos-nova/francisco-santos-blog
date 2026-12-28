@@ -3,6 +3,7 @@
 import reflex as rx
 
 from ..theme import BORDER, Color, RADIUS_MD
+from ..utils.images import display_cover
 from ..utils.posts import Post
 
 
@@ -21,7 +22,7 @@ def post_card(post: Post) -> rx.Component:
         rx.box(
             rx.box(
                 rx.image(
-                    src=post.cover or "/images/example-cover.jpg",
+                    src=display_cover(post),
                     width="100%",
                     height="180px",
                     object_fit="cover",

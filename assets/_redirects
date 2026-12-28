@@ -1,0 +1,2 @@
+/dashboards              /projects              301
+/dashboards/*            /projects/:splat        301

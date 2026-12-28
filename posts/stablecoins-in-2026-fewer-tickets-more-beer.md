@@ -154,7 +154,7 @@ billion.
 
 <div class="stat-callout">
   <div class="stat-callout-number" style="font-size:1.6rem;">~60%</div>
-  <div class="stat-callout-label">Most stablecoin payments don't end with someone buying a beer. They end with one business paying another — at least $137 billion of it between January and August.</div>
+  <div class="stat-callout-label">of stablecoin payments end at a business. The biggest single flow is one business paying another: at least $137 billion between January and August.</div>
 </div>
 
 So for every ticket a visitor spends on a beer, the stalls pass about
@@ -261,7 +261,7 @@ So each side has half of the answer. Most banks have the customers,
 but not an open door. Tether has the open door, but not the banks'
 customers. The race in 2027 is about who builds the other half first.
 
-## 5. My Bets for Next Summer
+## 5. My Bets for 2027
 
 On January 18, the American side of the festival gets a rulebook: the
 GENIUS Act takes effect. Here's what I think happens next. I'll come

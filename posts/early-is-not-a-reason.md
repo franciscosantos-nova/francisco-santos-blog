@@ -3,7 +3,7 @@ title: "Early Is Not a Reason"
 date: 2026-12-28
 excerpt: "I guessed which year of AI stablecoins are in. I got one out of four right."
 tags: ["stablecoins", "RWA", "AI", "venture capital"]
-cover: "/images/early-is-not-a-reason-cover.jpg"
+cover: "/images/cover_image_early_not_the_question.jpg"
 slug: "early-is-not-a-reason"
 ---
 
@@ -234,7 +234,7 @@ change in how Google counts than a change in what people want.
 and one that lost. There are many I didn't look at, and some of them may
 have passed the same tests and died anyway.
 
-**I want this to be true.** I did some research for Wonder, a payments
+**I want this to be true.** I do research for Wonder, a payments
 company in Hong Kong, and I'd like to build a career in this industry.
 I'm not a neutral judge. If you think I was too kind to stablecoins
 somewhere in this post, you may be right.

@@ -4,6 +4,7 @@ Edit the values below to update the site without touching any page code.
 """
 
 SITE = {
+    "url": "https://francisco-santos-blog.pages.dev",
     "name": "Francisco Santos",
     "role": "Business Management student",
     "university": "Nova SBE, Lisbon",
