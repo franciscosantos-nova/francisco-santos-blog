@@ -92,3 +92,12 @@ def test_a_bet_close_to_the_line_never_needs_zero_percent(supply, expected):
     bet = next(b for b in load_json("bets.json") if b["id"] == "2027-supply-310b")
     verdict = Verdict("not_there_yet", supply, "2027-06-01")
     assert _progress(bet, verdict, date(2027, 6, 1))[1] == expected
+
+
+@pytest.mark.parametrize(
+    "today,expected",
+    [("2027-06-29", "1 day left"), ("2027-06-30", "Last day"), ("2027-07-01", "Time's up")],
+)
+def test_the_deadline_day_still_counts(today, expected):
+    bet = next(b for b in load_json("bets.json") if b["id"] == "2027-banks-late")
+    assert _progress(bet, Verdict("waiting"), date.fromisoformat(today))[0] == expected

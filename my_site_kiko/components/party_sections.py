@@ -164,7 +164,10 @@ def _progress(bet: dict, verdict: Verdict, today: date) -> tuple[str, str, float
         total, passed = (end - start).days, (today - start).days
         left = total - passed
         shown = {"won": "Yes", "lost": "No"}.get(state) or (
-            f"{left} days left" if left > 1 else "1 day left" if left == 1 else "Time's up"
+            f"{left} days left" if left > 1
+            else "1 day left" if left == 1
+            else "Last day" if left == 0
+            else "Time's up"
         )
         note = f"Time since the bet was made, {start:%B} {start.day}."
         return shown, note, min(max(passed / total, 0), 1) * 94, 94, f"{end:%B} {end.day}"
