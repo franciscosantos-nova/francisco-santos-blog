@@ -19,3 +19,7 @@ def test_bets_are_announced_after_the_deploy():
 def test_a_failed_data_update_is_reported_even_if_a_later_step_fails():
     step = JOB["steps"][position("Data update failed")]
     assert "!cancelled()" in step["if"]
+
+
+def test_only_main_is_deployed():
+    assert JOB["if"] == "github.ref == 'refs/heads/main'"

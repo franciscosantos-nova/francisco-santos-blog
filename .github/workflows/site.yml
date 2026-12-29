@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   site:
+    # The deploy always goes to production, so never run it from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
