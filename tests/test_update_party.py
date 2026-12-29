@@ -112,3 +112,12 @@ def test_old_data_is_rejected(path):
 def test_unexpected_payload(payload):
     with pytest.raises(BadData):
         parse(payload)
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), "abc", {}])
+def test_values_that_are_not_numbers_write_nothing(path, value):
+    update(path, feed(3), at(2))
+    before = path.read_bytes()
+    with pytest.raises(BadData):
+        update(path, feed(4, {(None, 3): value}), at(3))
+    assert path.read_bytes() == before

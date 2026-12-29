@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import sys
 import time
 import urllib.request
@@ -59,10 +60,14 @@ def parse(payload: list[dict]) -> dict[str, float]:
         try:
             day = datetime.fromtimestamp(int(record["date"]), timezone.utc).date()
             value = record["totalCirculatingUSD"].get("peggedUSD")
+            number = None if value is None else float(value)
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             raise BadData(f"unexpected record: {str(record)[:120]}") from error
-        if value is not None:
-            series[day.isoformat()] = float(value)
+        if number is None:
+            continue
+        if not math.isfinite(number):  # Python's JSON parser accepts NaN and Infinity
+            raise BadData(f"{day}: value is {number}")
+        series[day.isoformat()] = number
     return series
 
 
