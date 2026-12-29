@@ -78,6 +78,7 @@ def _load_all_posts() -> list[Post]:
     if not POSTS_DIR.exists():
         return []
     posts = [_load_post(p) for p in sorted(POSTS_DIR.glob("*.md"))]
+    posts = [p for p in posts if not p.is_draft]
     posts.sort(key=lambda p: p.date, reverse=True)
     return posts
 
