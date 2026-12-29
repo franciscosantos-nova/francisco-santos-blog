@@ -10,7 +10,7 @@ from .navbar import navbar
 def page_shell(*children, max_width: str = Spacing.page_max_width) -> rx.Component:
     return rx.box(
         navbar(),
-        rx.box(
+        rx.el.main(
             *children,
             width="100%",
             max_width=max_width,

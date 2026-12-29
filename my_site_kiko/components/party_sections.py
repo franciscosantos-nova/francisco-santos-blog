@@ -128,7 +128,9 @@ def comparison_html(manual: list[dict]) -> str:
             f'<small>{escape(entry["period"])}. {_link(entry["url"], entry["source"])}</small></div>'
             f'<div class="py-plot">{bar}{label}{change:+d}%</span></div></div>'
         )
-    return f'<div class="py"><h3 style="margin-bottom:14px">What stayed and what left in 2026</h3>{"".join(rows)}</div>'
+    # A second-level heading that keeps the size of a third-level one.
+    look = "font-size:18px;line-height:1.3;letter-spacing:normal;margin-bottom:14px"
+    return f'<div class="py"><h2 style="{look}">What stayed and what left in 2026</h2>{"".join(rows)}</div>'
 
 
 def charts_intro_html(daily: list[Day], today: date) -> str:

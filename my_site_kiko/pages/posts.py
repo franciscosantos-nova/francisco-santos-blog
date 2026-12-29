@@ -34,7 +34,7 @@ def posts() -> rx.Component:
         ),
         rx.box(
             rx.grid(
-                *[post_card(p, lazy=i >= ON_SCREEN) for i, p in enumerate(all_posts)],
+                *[post_card(p, lazy=i >= ON_SCREEN, heading="h2") for i, p in enumerate(all_posts)],
                 columns=bp("1", "1", "3"),
                 gap="1.5rem",
                 width="100%",

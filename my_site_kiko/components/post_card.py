@@ -17,7 +17,7 @@ def _tag_pill(tag: str) -> rx.Component:
     )
 
 
-def post_card(post: Post, lazy: bool = False) -> rx.Component:
+def post_card(post: Post, lazy: bool = False, heading: str = "h3") -> rx.Component:
     return rx.link(
         rx.box(
             rx.box(
@@ -37,7 +37,7 @@ def post_card(post: Post, lazy: bool = False) -> rx.Component:
                 rx.text(post.date_display, size="1", color=Color.text_faint),
                 rx.heading(
                     post.title,
-                    as_="h3",
+                    as_=heading,
                     size="4",
                     margin_top="0.4rem",
                     margin_bottom="0.5rem",

@@ -270,7 +270,7 @@ def question_detail_card(question: dict) -> rx.Component:
     score = question["score"]
     return rx.box(
         rx.flex(
-            rx.heading(question["label"], size="4", color=Color.text),
+            rx.heading(question["label"], as_="h2", size="4", color=Color.text),
             rx.box(
                 rx.text(
                     str(score) if score is not None else "—",

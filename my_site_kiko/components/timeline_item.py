@@ -26,7 +26,7 @@ def timeline_item(milestone: dict, is_last: bool = False, lazy: bool = False) ->
         rx.text(milestone["date"], size="2", color=Color.text_faint, weight="medium"),
         rx.heading(
             milestone["title"],
-            as_="h3",
+            as_="h2",
             size="5",
             margin_top="0.3rem",
             margin_bottom="0.5rem",

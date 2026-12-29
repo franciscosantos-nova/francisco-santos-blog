@@ -106,7 +106,7 @@ def _diagram_question_pills(qids: tuple[str, ...]) -> rx.Component:
 def _diagram_box(icon: str, title: str, tag: str, text: str, qids: tuple[str, ...]) -> rx.Component:
     return rx.box(
         rx.icon(icon, color=Color.accent, size=26),
-        rx.heading(title, size="4", margin_top="0.4em", color=Color.text),
+        rx.heading(title, as_="h3", size="4", margin_top="0.4em", color=Color.text),
         rx.text(
             tag,
             size="1",
@@ -205,7 +205,7 @@ def how_we_assess_content() -> rx.Component:
             max_width=Spacing.content_max_width,
         ),
         rx.box(
-            rx.heading("The coat check", size="5", margin_top="2em", color=Color.text),
+            rx.heading("The coat check", as_="h2", size="5", margin_top="2em", color=Color.text),
             _coat_check_diagram(),
             rx.text(
                 "The whole question comes down to whether the messenger is "
@@ -222,6 +222,7 @@ def how_we_assess_content() -> rx.Component:
         ),
         rx.heading(
             "The four questions we ask every asset",
+            as_="h2",
             size="5",
             margin_top="2.5em",
             color=Color.text,
@@ -241,7 +242,7 @@ def how_we_assess_content() -> rx.Component:
                         align="center",
                         spacing="2",
                     ),
-                    rx.heading(q, size="4", margin_top="0.5em", color=Color.text),
+                    rx.heading(q, as_="h3", size="4", margin_top="0.5em", color=Color.text),
                     rx.text(long, color=Color.text_muted, margin_top="0.5em", size="2"),
                     id=f"q{i + 1}",
                     border=BORDER,

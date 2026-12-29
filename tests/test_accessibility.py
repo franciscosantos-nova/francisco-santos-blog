@@ -59,3 +59,29 @@ def luminance(color):
 def test_text_can_be_read_against_the_background(color):
     low, high = sorted((luminance(color), luminance(Color.bg)))
     assert (high + 0.05) / (low + 0.05) >= 4.5
+
+
+HEADING = type(rx.heading(""))
+HTML = type(rx.html("<p></p>"))
+
+
+def heading_levels(page):
+    levels = []
+    for part in parts(page()):
+        if isinstance(part, HEADING):
+            levels.append(int(str(part.as_).strip('"')[1]) if part.as_ is not None else 1)
+        elif isinstance(part, HTML):
+            levels += [int(level) for level in re.findall(r"<h([1-6])\b", str(part))]
+    return levels
+
+
+@every_page
+def test_headings_start_at_one_and_skip_no_level(page):
+    levels = heading_levels(page)
+    assert levels[0] == 1 and levels.count(1) == 1, levels
+    assert all(after <= before + 1 for before, after in zip(levels, levels[1:])), levels
+
+
+@every_page
+def test_every_page_has_one_main_landmark(page):
+    assert [p.tag for p in parts(page())].count("main") == 1

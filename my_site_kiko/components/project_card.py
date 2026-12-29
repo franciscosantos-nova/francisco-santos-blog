@@ -129,7 +129,7 @@ def project_card(project: dict) -> rx.Component:
             rx.box(
                 rx.heading(
                     project["title"],
-                    as_="h3",
+                    as_="h2",
                     size="4",
                     margin_bottom="0.5rem",
                     color=Color.text,
