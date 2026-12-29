@@ -24,7 +24,7 @@ class Color:
 
     text = "#111318"
     text_muted = "#5B5F6B"
-    text_faint = "#9094A0"
+    text_faint = "#6B7080"
 
     border = "#E7E8EC"
     border_strong = "#D4D6DC"

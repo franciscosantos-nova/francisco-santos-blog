@@ -6,8 +6,8 @@ import reflex as rx
 from ..data.rwa_scorecard import format_iso_utc
 from ..theme import BORDER, Color, RADIUS_MD, RADIUS_SM
 
-SCORE_GOOD = "#1F9D55"
-SCORE_OK = "#B7791F"
+SCORE_GOOD = "#18804A"
+SCORE_OK = "#97610F"
 SCORE_BAD = "#C0392B"
 
 SCORE_GOOD_THRESHOLD = 85
