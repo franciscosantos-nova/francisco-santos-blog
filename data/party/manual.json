@@ -1,0 +1,15 @@
+[
+  {
+    "id": "payments_12m",
+    "value": 683000000000,
+    "unit": "usd",
+    "change_pct": 46,
+    "period_start": "2025-12-01",
+    "period_end": "2026-11-30",
+    "source": "Allium, State of Onchain Finance: 2027 Outlook",
+    "url": "https://www.allium.so/reports/state-of-onchain-finance-2027-outlook",
+    "published": "2026-12-17",
+    "confidence": "medium",
+    "confidence_reason": "One company's estimate."
+  }
+]
