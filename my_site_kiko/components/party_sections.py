@@ -186,8 +186,15 @@ def _progress(bet: dict, verdict: Verdict, today: date) -> tuple[str, str, float
     elif target / value >= 2:
         note = f"Needs to grow {target / value:.1f} times."
     else:
-        note = f"Needs {target / value - 1:.0%} more."
+        note = f"Needs {_small_percent(target / value - 1)} more."
     return shown, note, min(value / scale, 1) * 100, target / scale * 100, label
+
+
+def _small_percent(share: float) -> str:
+    """A gap that is still open never rounds to "0%"."""
+    if share < 0.001:
+        return "less than 0.1%"
+    return f"{share:.1%}" if share < 0.01 else f"{share:.0%}"
 
 
 def _whole(value: float) -> str:

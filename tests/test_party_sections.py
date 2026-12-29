@@ -3,6 +3,7 @@ from datetime import date
 import pytest
 
 from my_site_kiko.components.party_sections import (
+    _progress,
     bets_html,
     charts_intro_html,
     comparison_html,
@@ -10,7 +11,7 @@ from my_site_kiko.components.party_sections import (
     long_bets_html,
     money,
 )
-from my_site_kiko.data.party import Day, load_json
+from my_site_kiko.data.party import Day, Verdict, load_json
 
 TODAY = date(2026, 12, 29)
 DAILY = [Day("2026-12-29", 278.73e9, 169.13e9, 69.17e9, 1.527e9)]
@@ -81,3 +82,13 @@ def test_page_survives_missing_data():
     assert "No data" in bets_html(bets(), [], [], TODAY)
     for html in (comparison_html([]), long_bets_html([]), confidence_html([], [])):
         assert html
+
+
+@pytest.mark.parametrize(
+    "supply,expected",
+    [(278.7e9, "Needs 11% more."), (309e9, "Needs 0.3% more."), (309.99e9, "Needs less than 0.1% more.")],
+)
+def test_a_bet_close_to_the_line_never_needs_zero_percent(supply, expected):
+    bet = next(b for b in load_json("bets.json") if b["id"] == "2027-supply-310b")
+    verdict = Verdict("not_there_yet", supply, "2027-06-01")
+    assert _progress(bet, verdict, date(2027, 6, 1))[1] == expected
