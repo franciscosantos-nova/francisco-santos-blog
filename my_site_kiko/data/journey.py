@@ -1,10 +1,10 @@
 """Journey timeline milestones — newest first.
 
-Add a new milestone by appending a dict at the top of MILESTONES. Leave
-"date" as "TODO" until the real date is known. Do not invent dates.
+Add a new milestone by adding a dict at the top of MILESTONES. The date is shown
+on the page as written, so add a milestone only once you know it.
 
 Each milestone supports:
-    date: str            e.g. "2026-03" or "TODO"
+    date: str            shown as written, e.g. "March 2026"
     title: str
     description: str
     image: str | None     path under assets/, e.g. "/images/foo.jpg"
@@ -13,40 +13,30 @@ Each milestone supports:
 
 MILESTONES = [
     {
-        "date": "TODO",
-        "title": "Incoming exchange semester at HKUST",
+        "date": "October 2026",
+        "title": "Started writing about RWA and stablecoins",
         "description": (
-            "Heading to the Hong Kong University of Science and Technology "
-            "(HKUST) for an exchange semester."
-        ),
-        "image": "/images/hong_kong.jpg",
-        "image_alt": "Hong Kong skyline at sunset, seen across the harbour",
-    },
-    {
-        "date": "TODO",
-        "title": "Started writing about RWA",
-        "description": (
-            "Began publishing writing on Real World Asset tokenization and "
-            "on-chain finance as a way to learn in public."
+            "Began publishing writing on Real World Asset tokenization, "
+            "stablecoins and on-chain finance as a way to learn in public."
         ),
         "image": None,
     },
     {
-        "date": "TODO",
+        "date": "September 2026",
         "title": "Research at Wonder Payment (Hong Kong fintech)",
         "description": "Remote research work for Wonder Payment, a Hong Kong-based fintech.",
         "image": "/images/wonder_payment.jpg",
         "image_alt": "A Wonder card terminal and a phone showing a payment, next to the Wonder and Octopus logos",
     },
     {
-        "date": "TODO",
+        "date": "July 2026",
         "title": "Audit summer internship at PwC Portugal",
         "description": "Summer internship in the Audit practice at PwC Portugal.",
         "image": "/images/pwc_internship.jpeg",
         "image_alt": "Five people in front of a building with the PwC logo",
     },
     {
-        "date": "TODO",
+        "date": "January 2026",
         "title": "Built NovaExchange",
         "description": (
             "Built NovaExchange, an international mobility platform written in "
@@ -57,7 +47,7 @@ MILESTONES = [
         "image_alt": "Prototyping Fund poster about NovaExchange, Spring 2026",
     },
     {
-        "date": "TODO",
+        "date": "September 2025",
         "title": "Joined Nova SBE",
         "description": (
             "Started my studies at Nova School of Business and Economics, "

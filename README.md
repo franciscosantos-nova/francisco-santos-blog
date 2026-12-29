@@ -119,7 +119,7 @@ list where it belongs (list is newest first):
 
 ```python
 {
-    "date": "2026-03",          # or "TODO" if not yet known
+    "date": "March 2026",       # shown on the page as written
     "title": "Milestone title",
     "description": "What happened.",
     "image": None,               # or "/images/something.jpg"
@@ -218,5 +218,4 @@ The workflow needs two repository secrets, `CLOUDFLARE_API_TOKEN` and
 
 ## What still needs filling in
 
-- `my_site_kiko/data/journey.py` — milestone dates marked `TODO`
 - `my_site_kiko/data/projects.py` — add more projects as they come up
