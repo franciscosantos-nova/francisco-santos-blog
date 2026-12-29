@@ -39,7 +39,6 @@ jobs:
         continue-on-error: true
         run: python scripts/update_party.py
       - name: Check bets
-        id: bets
         if: github.event_name != 'push'
         run: python scripts/check_bets.py
 
@@ -56,21 +55,22 @@ jobs:
           git pull --rebase --autostash
           git push
 
-      - name: Ask for confirmation of a decided bet
-        if: steps.bets.outputs.decided != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DECIDED: ${{ steps.bets.outputs.decided }}
-        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "A bet looks decided" --body "$DECIDED. Check the source, then set outcome, resolved_on and evidence_url in data/party/bets.json."
-
       - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy .web/build/client --project-name=francisco-santos-blog --branch=main
 
+      # After the deploy, so a failure here can't block it. It fails the run, and
+      # the next run tries again.
+      - name: Open an issue for each bet that needs a person
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python scripts/notify_bets.py
+
       - name: Report a failed data update
-        if: steps.update.outcome == 'failure'
+        if: ${{ !cancelled() && steps.update.outcome == 'failure' }}
         run: |
           echo "::error::Data update failed. The page still shows the last good data."
           exit 1

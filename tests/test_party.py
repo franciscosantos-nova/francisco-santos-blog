@@ -107,17 +107,12 @@ def test_brier():
     assert brier([{"outcome": "open", "probability": 0.8}]) is None
 
 
-def test_log_announces_a_result_once():
-    daily = [day("2027-06-01", 311e9)]
-    log, first = check([SUPPLY], daily, [], date(2027, 6, 1), [])
-    log, again = check([SUPPLY], daily, [], date(2027, 6, 2), log)
-    assert len(first) == 1 and again == [] and len(log) == 2
-
-
 def test_log_has_one_row_per_day():
-    log, _ = check([SUPPLY], [day("2027-06-01")], [], date(2027, 6, 1), [])
-    log, _ = check([SUPPLY], [day("2027-06-01")], [], date(2027, 6, 1), log)
+    daily = [day("2027-06-01")]
+    log = check([SUPPLY], daily, [], date(2027, 6, 1), [])
+    log = check([SUPPLY], daily, [], date(2027, 6, 1), log)
     assert len(log) == 1
+    assert len(check([SUPPLY], daily, [], date(2027, 6, 2), log)) == 2
 
 
 def test_last_per_period():
