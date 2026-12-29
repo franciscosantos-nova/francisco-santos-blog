@@ -305,16 +305,31 @@ def verify() -> list[str]:
     return errors
 
 
+def fail(errors: list[str]) -> int:
+    shutil.rmtree(FAILED_DIR, ignore_errors=True)
+    try:
+        BUILD_DIR.rename(FAILED_DIR)
+    except PermissionError:  # On Windows, while a dev server is watching it.
+        shutil.rmtree(BUILD_DIR, ignore_errors=True)
+    print("\nBUILD FAILED, nothing to deploy:", *errors, sep="\n  ", file=sys.stderr)
+    return 1
+
+
 def main() -> int:
     make_post_images()
     export()
+    if not html_file(absolute_url(NOT_FOUND_ROUTE)).is_file():
+        return fail(
+            [
+                "the pages were not prerendered.",
+                "If `reflex run` is open in this folder, stop it and build again: "
+                "both write to .web, and it turns prerendering off.",
+            ]
+        )
     write_404()
     remove_unused_images()
     if errors := verify():
-        shutil.rmtree(FAILED_DIR, ignore_errors=True)
-        BUILD_DIR.rename(FAILED_DIR)
-        print("\nBUILD FAILED, nothing to deploy:", *errors, sep="\n  ", file=sys.stderr)
-        return 1
+        return fail(errors)
     print(f"\nOK, ready to deploy: {BUILD_DIR.relative_to(ROOT)}")
     return 0
 
