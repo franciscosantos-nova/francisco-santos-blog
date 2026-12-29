@@ -108,10 +108,10 @@ app.add_page(
     party,
     **page_meta(
         "/projects/still-at-the-party",
-        title=f"Still at the Party? — {SITE['name']}",
+        title=f"Phoenix — {SITE['name']}",
         description=(
-            "Who kept using stablecoins while crypto fell, and whether my five "
-            "bets for 2027 hold up. Updated daily."
+            "A Stablecoin Adoption Tracker based on my five bets for 2027: who "
+            "keeps using stablecoins, and whether I was right. Updated daily."
         ),
     ),
 )

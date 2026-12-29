@@ -1,4 +1,4 @@
-"""Still at the Party? page: who kept using stablecoins, and how my bets are doing.
+"""Phoenix page: who kept using stablecoins, and how my bets are doing.
 
 Built from data/party/ at build time, with no State. The daily workflow updates
 the data and rebuilds the site.
@@ -51,15 +51,16 @@ def party() -> rx.Component:
             display="inline-block",
         ),
         rx.heading(
-            "Still at the Party?",
+            "Phoenix",
             as_="h1",
             size=bp("6", "7", "8"),
             weight="bold",
             margin_bottom="0.75rem",
         ),
         rx.text(
-            "Crypto prices fell in 2026. This page tracks who kept using "
-            "stablecoins anyway, and whether my bets about them hold up.",
+            "Phoenix is a Stablecoin Adoption Tracker based on my bets. Crypto "
+            "prices fell in 2026, so it follows who kept using stablecoins "
+            "anyway, and checks every day whether my predictions hold up.",
             size=bp("3", "3", "4"),
             color=Color.text_muted,
             max_width=Spacing.content_max_width,

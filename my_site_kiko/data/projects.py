@@ -9,17 +9,17 @@ Each entry supports:
                            a logo that shouldn't be cropped)
     header: str            "image" (default), or a drawn header with no
                            image file: "coat_check" (RWA Scorecard) or
-                           "party" (Still at the Party?)
+                           "party" (Phoenix)
     href: str             external URL or internal route
     is_external: bool     True opens in a new tab with rel=noopener
 """
 
 PROJECTS = [
     {
-        "title": "Still at the Party?",
+        "title": "Phoenix",
         "description": (
-            "Who kept using stablecoins while crypto fell, and are my bets "
-            "holding up?"
+            "A Stablecoin Adoption Tracker based on my bets: who keeps using "
+            "stablecoins, and whether my predictions hold up."
         ),
         "tags": ["5 bets", "Updated daily"],
         "image": None,

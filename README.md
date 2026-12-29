@@ -36,13 +36,13 @@ assets/
 data/
   rwa_scorecard.json    static snapshot copied in from the rwa-oracle-scorecard
                          repo's `python -m scorecard_data.export_snapshot`
-  party/                 data for Still at the Party?
+  party/                 data for Phoenix
 scripts/
   build_site.py          builds and checks the static site for deployment
   update_party.py        fetches the daily stablecoin data
   check_bets.py          logs the state of each bet
   notify_bets.py         opens an issue for each bet that needs a person
-docs/                    design of Still at the Party?
+docs/                    design of Phoenix
 tests/                   run with `python -m pytest -q`
 .github/workflows/       tests, builds and deploys the site
 ```
@@ -169,7 +169,7 @@ token in it automatically.
 Edit `my_site_kiko/config.py` to update your name, tagline, about text,
 profile photo path, email, and social links (LinkedIn and GitHub).
 
-## Still at the Party?
+## Phoenix
 
 `/projects/still-at-the-party` is built from `data/party/`. The workflow writes
 `daily.csv` and `bet_log.csv`; don't edit them by hand.
