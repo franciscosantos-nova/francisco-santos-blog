@@ -3,6 +3,7 @@
 import reflex as rx
 
 from ..theme import BORDER, Color, RADIUS_MD
+from .party_charts import DECLINE
 
 
 def _tag_pill(tag: str) -> rx.Component:
@@ -58,9 +59,51 @@ def _coat_check_header() -> rx.Component:
     )
 
 
+def _party_header() -> rx.Component:
+    """Four bars either side of a line: what shrank and what grew in 2026."""
+    bars = [("51px", "59px", DECLINE), ("103px", "7px", DECLINE)]
+    bars += [("111px", "46px", Color.accent), ("111px", "84px", Color.accent)]
+    return rx.box(
+        rx.box(
+            *[
+                rx.box(
+                    position="absolute",
+                    top=f"{i * 28}px",
+                    left=left,
+                    width=width,
+                    height="20px",
+                    background=color,
+                )
+                for i, (left, width, color) in enumerate(bars)
+            ],
+            rx.box(
+                position="absolute",
+                top="-6px",
+                bottom="-6px",
+                left="110px",
+                width="1px",
+                background=Color.text_faint,
+            ),
+            position="relative",
+            width="240px",
+            height="104px",
+        ),
+        width="100%",
+        height="180px",
+        background=Color.bg_subtle,
+        border_radius=f"{RADIUS_MD} {RADIUS_MD} 0 0",
+        display="flex",
+        align_items="center",
+        justify_content="center",
+        aria_hidden="true",
+    )
+
+
 def _project_header(project: dict) -> rx.Component | None:
     if project.get("header") == "coat_check":
         return _coat_check_header()
+    if project.get("header") == "party":
+        return _party_header()
     if project["image"]:
         return rx.box(
             rx.image(

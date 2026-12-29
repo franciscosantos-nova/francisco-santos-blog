@@ -7,13 +7,26 @@ Each entry supports:
     image: str | None     path under assets/, e.g. "/images/foo.jpg"
     image_fit: str        "cover" (default, for photos) or "contain" (for
                            a logo that shouldn't be cropped)
-    header: str            "image" (default) or "coat_check" -- a drawn
-                           header (no image file) for the RWA Scorecard card
+    header: str            "image" (default), or a drawn header with no
+                           image file: "coat_check" (RWA Scorecard) or
+                           "party" (Still at the Party?)
     href: str             external URL or internal route
     is_external: bool     True opens in a new tab with rel=noopener
 """
 
 PROJECTS = [
+    {
+        "title": "Still at the Party?",
+        "description": (
+            "Who kept using stablecoins while crypto fell, and are my bets "
+            "holding up?"
+        ),
+        "tags": ["5 bets", "Updated daily"],
+        "image": None,
+        "header": "party",
+        "href": "/projects/still-at-the-party",
+        "is_external": False,
+    },
     {
         "title": "NovaExchange",
         "description": (

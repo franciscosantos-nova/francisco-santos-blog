@@ -191,9 +191,9 @@ that.
 
 2026 was a second test, because crypto prices fell again.
 
-![Change over about twelve months: NFT sales -70%, stablecoin supply -7%, stablecoin payments +46%, tokenized assets +84%](/images/when-the-party-ends.png)
+![Change over about twelve months: NFT sales -59%, stablecoin supply -7%, stablecoin payments +46%, tokenized assets +84%](/images/when-the-party-ends.png)
 
-NFT sales fell 70%. The supply of stablecoins fell 7%. But payments with
+NFT sales fell by almost 60%. The supply of stablecoins fell 7%. But payments with
 stablecoins grew 46%, and tokenized assets grew 84%.
 
 Most people probably bought NFTs hoping the price would go up. When it
@@ -210,8 +210,10 @@ So, stablecoins passed a test that NFTs failed. It doesn't mean they'll
 become AI. It means someone was still there when the music stopped.
 
 *Sources: The Block and DappRadar (NFTs); Fidelity Digital Assets and
-DefiLlama (stablecoin supply); CryptoSlam via Decrypt; Allium, State of
+DefiLlama (stablecoin supply); CryptoSlam via BlockchainReporter (December 28, 2026); Allium, State of
 Onchain Finance: 2027 Outlook.*
+
+*Correction, December 29, 2026: an earlier version said NFT sales fell 70%. That compared only September 2026 with September 2025. Over the year, they fell by almost 60%.*
 
 ## 6. Where I Could Be Wrong
 

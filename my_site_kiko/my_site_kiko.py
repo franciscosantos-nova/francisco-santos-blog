@@ -8,6 +8,7 @@ from .data.rwa_scorecard import ALL_TOKENS
 from .pages.index import index
 from .pages.journey import journey
 from .pages.not_found import NOT_FOUND_ROUTE, not_found
+from .pages.party import party
 from .pages.post_detail import post_not_found_page, post_page
 from .pages.posts import posts
 from .pages.projects import projects
@@ -101,6 +102,17 @@ app.add_page(
         description=f"Projects by {SITE['name']}: "
         + " and ".join(p["title"] for p in PROJECTS)
         + ".",
+    ),
+)
+app.add_page(
+    party,
+    **page_meta(
+        "/projects/still-at-the-party",
+        title=f"Still at the Party? — {SITE['name']}",
+        description=(
+            "Who kept using stablecoins while crypto fell, and whether my five "
+            "bets for 2027 hold up. Updated daily."
+        ),
     ),
 )
 app.add_page(
