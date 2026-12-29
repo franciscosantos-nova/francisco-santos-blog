@@ -1,7 +1,5 @@
 # Still at the Party? Architecture for v1
 
-Save as `docs/still-at-the-party.md` in the `francisco-santos-blog` repo.
-
 **What it is.** A page at `/projects/still-at-the-party` that tracks who kept using stablecoins while crypto fell, and scores the bets published on the blog. It updates itself once a day.
 
 **Done means:** the page is live, supply, USDT + USDC share and Open USD refresh daily with nobody touching a laptop, and every number shows its source and date.
@@ -13,13 +11,11 @@ Save as `docs/still-at-the-party.md` in the `francisco-santos-blog` repo.
 | Lives inside the existing blog repo | Reuses the theme, layout, SEO checks and build. No second site to maintain. |
 | No backend and no Reflex State | The app already runs with `enable_state=False`. All data is read from files at build time, as in the RWA Scorecard. |
 | Data is stored in git as CSV and JSON | Free, no database, and git history proves when each bet was made and each number recorded. |
-| One GitHub Actions workflow fetches, tests, builds and deploys | The site is deployed today with `wrangler pages deploy` from a laptop, so a data commit alone would not update it. |
+| One GitHub Actions workflow fetches, tests, builds and deploys | A data commit alone would not update the site: it has to be built and deployed again. |
 | Charts are SVG strings built in Python | They prerender into the HTML and pass `build_site.py`. The posts already use inline SVG. No chart library. |
-| Reflex is pinned to an exact version | `requirements.txt` says `reflex>=0.9.12`. A clean install on Dec 29, 2026 picked 0.12.1, not 0.9.12. |
+| Reflex is pinned to an exact version | With `reflex>=0.9.12`, a clean install on Dec 29, 2026 picked 0.12.1, not 0.9.12. |
 
 Tested on Linux on Dec 29, 2026: `python scripts/build_site.py` passes with Reflex 0.9.12 and with 0.12.1, in about 11 seconds each. It needs Chromium, because two post covers are SVG.
-
-**Already written and tested:** the data update, bet checks, daily log and charts. The 36 tests pass, and a test page with the charts builds inside a copy of the blog. **Not tested yet:** the live API call from Python, and the workflow on GitHub.
 
 ## 2. Data flow
 
@@ -56,14 +52,18 @@ data/party/
   bet_log.csv               one row per bet per day, written only by the script
 scripts/update_party.py     fetch, validate, write daily.csv
 scripts/check_bets.py       check every bet, write bet_log.csv
+scripts/notify_bets.py      open an issue for each bet that needs a person
 my_site_kiko/
   data/party.py             pure Python, no Reflex import, so it is easy to test
   components/party_charts.py
-  components/party_cards.py
+  components/party_sections.py
   pages/party.py
 tests/
   test_update_party.py
   test_party.py
+  test_party_sections.py
+  test_notify_bets.py
+  test_workflow.py
 .github/workflows/site.yml
 ```
 
@@ -134,7 +134,7 @@ No key is needed.
 }
 ```
 
-Other entries for v1: tokenized assets (+84%, $34B), supply change in the same report (-7%), NFT sales (-70%), companies that have used stablecoins (EY-Parthenon, 18%), treasury teams using or testing them (AFP, 1%), and Allium's January to August payments range ($401B to $527B).
+Other entries for v1: tokenized assets (+84%, $34B), supply change in the same report (-7%), NFT sales (-59%), companies that have used stablecoins (EY-Parthenon, 18%), treasury teams using or testing them (AFP, 1%), and Allium's January to August payments range ($401B to $527B).
 
 Confidence levels:
 
@@ -180,7 +180,9 @@ What each rule means:
 
 `evaluate(bet, metrics, today)` returns a state. Open bets are `not_there_yet`, `holding` or `waiting`. When the data decides one, it becomes `looks_won` or `looks_lost`. Final states are `won`, `lost` and `void`. `void` is for a bet that cannot be judged, for example if Allium stops publishing the figure.
 
-Every day, `check_bets.py` logs the state of each bet. When one starts to look decided, the workflow opens a GitHub issue. A person confirms it by setting `outcome`, `resolved_on` and `evidence_url`. The page never declares a win by itself.
+Every day, `check_bets.py` logs the state of each bet. The log is only a record.
+
+After the deploy, `notify_bets.py` lists the bets that need a person: those that look won or lost, and those still open the day after the deadline. Each one gets a GitHub issue with the bet's id in the title, unless an open or closed issue already has that id. If GitHub fails, the run fails and the next one tries again. A person confirms the result by setting `outcome`, `resolved_on` and `evidence_url`. The page never declares a win by itself.
 
 **Never edit** `claim`, `target`, `deadline` or `probability` after launch. A changed mind is a new bet.
 
@@ -203,7 +205,7 @@ Rules:
 
 - Use `theme.py` tokens. No new colors except one amber for declines.
 - Every number shows an "as of" date taken from the data, never from the build time.
-- If `daily.csv` is more than 3 days old, show "Data delayed since ..." next to the automatic figures.
+- If `daily.csv` is more than 3 days old when the site is built, show "Data delayed since ..." next to the automatic figures.
 - State is always shown in words, not only color.
 - Every SVG has an `aria-label` with its main finding.
 - Must work at 360 px wide.
@@ -215,84 +217,15 @@ Rules:
 
 `.github/workflows/site.yml`. Check the current major version of each action before using it.
 
-```yaml
-name: site
+The file is the reference. In order, it:
 
-on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "17 7 * * *" # UTC, away from the start of the hour
-  workflow_dispatch:
-
-permissions:
-  contents: write
-  issues: write
-
-concurrency:
-  group: site
-  cancel-in-progress: false
-
-jobs:
-  site:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-          cache: pip
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-      - run: pip install -r requirements.txt pytest
-      - run: playwright install --with-deps chromium
-
-      # If this fails, the site is still rebuilt, so the page can say its data is
-      # delayed. The last step then fails the run, so the problem gets noticed.
-      - name: Update data
-        id: update
-        if: github.event_name != 'push'
-        continue-on-error: true
-        run: python scripts/update_party.py
-      - name: Check bets
-        id: bets
-        if: github.event_name != 'push'
-        run: python scripts/check_bets.py
-
-      - run: python -m pytest -q
-      - run: python scripts/build_site.py
-
-      - name: Save data
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/party/daily.csv data/party/bet_log.csv
-          git diff --cached --quiet || git commit -m "data: daily update"
-          git pull --rebase
-          git push
-
-      - name: Ask for confirmation of a decided bet
-        if: steps.bets.outputs.decided != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DECIDED: ${{ steps.bets.outputs.decided }}
-        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "A bet looks decided" --body "$DECIDED. Check the source, then set outcome, resolved_on and evidence_url in data/party/bets.json."
-
-      - uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy .web/build/client --project-name=francisco-santos-blog --branch=main
-
-      - name: Report a failed data update
-        if: steps.update.outcome == 'failure'
-        run: |
-          echo "::error::Data update failed. The page still shows the last good data."
-          exit 1
-```
+1. Runs only on `main`, on every push, once a day and by hand.
+2. Updates `daily.csv` and `bet_log.csv` (not on a push). If the update fails, it carries on with the last good data.
+3. Runs the tests and the build. If either fails, it stops, and the last good page stays online.
+4. Commits the data (not on a push).
+5. Deploys to Cloudflare Pages.
+6. Opens a GitHub issue for each bet that needs a person.
+7. Fails the run if the data update failed, so the problem gets noticed.
 
 **Francisco does this part himself:** create a Cloudflare API token with only the "Cloudflare Pages: Edit" permission, then add it and the account ID as repository secrets on GitHub. Never paste the token into Claude Code, a file or a chat.
 
@@ -300,7 +233,7 @@ jobs:
 
 - Stop deploying from the laptop. The daily run deploys `main`, so anything not pushed disappears from the site the next morning.
 - Run `git pull` before starting work, because the bot commits every day.
-- GitHub can delay or drop scheduled runs. The "as of" date and the delay notice cover that.
+- GitHub can delay or drop scheduled runs. The "as of" date covers that. The delay notice does not: it is worked out when the site is built, so it appears when the data update fails but the site is still built, and not when the workflow stops running.
 
 ## 9. Tests
 

@@ -1,7 +1,7 @@
 """Loads blog posts from markdown files in /posts.
 
 Adding a post is just adding a new .md file to /posts with frontmatter —
-no code changes needed. See posts/example-post.md for the expected shape.
+no code changes needed. See README.md for the expected shape.
 """
 
 from __future__ import annotations

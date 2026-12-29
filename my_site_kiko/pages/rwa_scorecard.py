@@ -2,8 +2,8 @@
 
 Data comes from data/rwa_scorecard.py, which reads the JSON exported by the
 separate rwa-oracle-scorecard repo's export_snapshot script. Everything
-here is plain Python resolved at build time, same pattern as the Dune
-dashboards and blog posts pages.
+here is plain Python resolved at build time, same pattern as the
+blog posts pages.
 """
 
 import reflex as rx
