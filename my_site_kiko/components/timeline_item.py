@@ -38,6 +38,7 @@ def timeline_item(milestone: dict, is_last: bool = False, lazy: bool = False) ->
         content_children.append(
             rx.image(
                 src=display_image(milestone["image"], JOURNEY_WIDTH),
+                alt=milestone.get("image_alt", ""),
                 loading="lazy" if lazy else None,
                 width="100%",
                 max_width="420px",

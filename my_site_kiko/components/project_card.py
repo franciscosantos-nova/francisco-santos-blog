@@ -108,6 +108,7 @@ def _project_header(project: dict) -> rx.Component | None:
         return rx.box(
             rx.image(
                 src=project["image"],
+                alt="",  # decorative: the title is right below
                 width="100%",
                 height="180px",
                 object_fit=project.get("image_fit", "cover"),

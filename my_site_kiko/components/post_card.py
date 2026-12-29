@@ -23,6 +23,7 @@ def post_card(post: Post, lazy: bool = False) -> rx.Component:
             rx.box(
                 rx.image(
                     src=display_cover(post),
+                    alt="",  # decorative: the title is right below
                     loading="lazy" if lazy else None,
                     width="100%",
                     height="180px",

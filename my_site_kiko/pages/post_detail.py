@@ -61,6 +61,7 @@ def _post_body(post: Post) -> rx.Component:
         ),
         rx.image(
             src=display_cover(post),
+            alt="",  # decorative: the title is right above
             width="100%",
             max_height="420px",
             object_fit="cover",

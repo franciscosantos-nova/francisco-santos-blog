@@ -8,6 +8,7 @@ Each milestone supports:
     title: str
     description: str
     image: str | None     path under assets/, e.g. "/images/foo.jpg"
+    image_alt: str        what the image shows, for screen readers
 """
 
 MILESTONES = [
@@ -19,6 +20,7 @@ MILESTONES = [
             "(HKUST) for an exchange semester."
         ),
         "image": "/images/hong_kong.jpg",
+        "image_alt": "Hong Kong skyline at sunset, seen across the harbour",
     },
     {
         "date": "TODO",
@@ -34,12 +36,14 @@ MILESTONES = [
         "title": "Research at Wonder Payment (Hong Kong fintech)",
         "description": "Remote research work for Wonder Payment, a Hong Kong-based fintech.",
         "image": "/images/wonder_payment.jpg",
+        "image_alt": "A Wonder card terminal and a phone showing a payment, next to the Wonder and Octopus logos",
     },
     {
         "date": "TODO",
         "title": "Audit summer internship at PwC Portugal",
         "description": "Summer internship in the Audit practice at PwC Portugal.",
         "image": "/images/pwc_internship.jpeg",
+        "image_alt": "Five people in front of a building with the PwC logo",
     },
     {
         "date": "TODO",
@@ -50,6 +54,7 @@ MILESTONES = [
             "(novaexchange.eu)."
         ),
         "image": "/images/prototypingnovaexchange.jpg",
+        "image_alt": "Prototyping Fund poster about NovaExchange, Spring 2026",
     },
     {
         "date": "TODO",
@@ -59,5 +64,6 @@ MILESTONES = [
             "the starting point of the path into finance and technology."
         ),
         "image": "/images/nova_sbe.jpg",
+        "image_alt": "Nova SBE campus under a clear blue sky",
     },
 ]

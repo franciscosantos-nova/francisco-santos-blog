@@ -60,6 +60,7 @@ def _hero() -> rx.Component:
         ),
         rx.image(
             src=profile_photo(),
+            alt=SITE["name"],
             width=bp("140px", "180px", "260px"),
             height=bp("140px", "180px", "260px"),
             object_fit="cover",
