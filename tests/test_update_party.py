@@ -1,9 +1,12 @@
 import csv
+import http.client
+import io
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from scripts.update_party import BadData, parse, update
+from scripts import update_party
+from scripts.update_party import BadData, fetch, parse, update
 
 START = datetime(2026, 12, 20, tzinfo=timezone.utc)
 BASE = {None: 280e9, 1: 169e9, 2: 69e9, 443: 1.5e9}
@@ -121,3 +124,27 @@ def test_values_that_are_not_numbers_write_nothing(path, value):
     with pytest.raises(BadData):
         update(path, feed(4, {(None, 3): value}), at(3))
     assert path.read_bytes() == before
+
+
+def test_a_connection_cut_mid_response_is_retried(monkeypatch):
+    answers = [http.client.IncompleteRead(b""), io.BytesIO(b'[{"date": "1"}]')]
+
+    def urlopen(*args, **kwargs):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(update_party.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(update_party.time, "sleep", lambda seconds: None)
+    assert fetch(1) == [{"date": "1"}]
+
+
+def test_a_connection_that_is_always_cut_is_bad_data(monkeypatch):
+    def urlopen(*args, **kwargs):
+        raise http.client.IncompleteRead(b"")
+
+    monkeypatch.setattr(update_party.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(update_party.time, "sleep", lambda seconds: None)
+    with pytest.raises(BadData):
+        fetch(1)

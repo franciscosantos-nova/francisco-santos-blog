@@ -10,6 +10,7 @@ change, except today's. If any check fails, nothing is written.
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import math
 import sys
@@ -44,7 +45,7 @@ def fetch(coin_id: int | None, tries: int = 3) -> list[dict]:
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.load(response)
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, http.client.HTTPException) as error:
             if attempt == tries - 1:
                 raise BadData(f"{url}: {error}") from error
             time.sleep(5 * (attempt + 1))
