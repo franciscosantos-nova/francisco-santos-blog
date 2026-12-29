@@ -12,19 +12,10 @@ import json
 import reflex as rx
 
 from ..components.layout import page_shell
+from ..components.tag_pill import tag_pill
 from ..theme import Color, RADIUS_MD, Spacing
 from ..utils.images import display_cover, images_in, with_web_images
 from ..utils.posts import Post
-
-
-def _tag_pill(tag: str) -> rx.Component:
-    return rx.box(
-        rx.text(tag, size="1", weight="medium", color=Color.accent),
-        padding_x="0.6rem",
-        padding_y="0.2rem",
-        border_radius="999px",
-        background=Color.accent_soft,
-    )
 
 
 def _loading(content: str) -> rx.Var:
@@ -41,7 +32,7 @@ def _post_body(post: Post) -> rx.Component:
     return rx.box(
         rx.box(
             rx.flex(
-                *[_tag_pill(t) for t in post.tags],
+                *[tag_pill(t) for t in post.tags],
                 gap="0.5rem",
                 margin_bottom="1rem",
                 wrap="wrap",

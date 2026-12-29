@@ -42,7 +42,6 @@ class Spacing:
 
 RADIUS_SM = "8px"
 RADIUS_MD = "12px"
-RADIUS_LG = "20px"
 
 BORDER = f"1px solid {Color.border}"
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import date
 from html import escape
 
-from ..data.party import STATE_LABELS, Day, Verdict, brier, evaluate, is_stale, series
+from ..data.party import STATE_LABELS, Day, Verdict, brier, evaluate, is_stale
 from ..theme import Color
 from .party_charts import DECLINE
 

@@ -7,7 +7,7 @@ no code changes needed. See posts/example-post.md for the expected shape.
 from __future__ import annotations
 
 import datetime as dt
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import frontmatter
@@ -88,10 +88,3 @@ ALL_POSTS: list[Post] = _load_all_posts()
 
 def get_all_posts() -> list[Post]:
     return ALL_POSTS
-
-
-def get_post_by_slug(slug: str) -> Post | None:
-    for post in ALL_POSTS:
-        if post.slug == slug:
-            return post
-    return None

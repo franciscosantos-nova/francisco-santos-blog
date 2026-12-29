@@ -5,16 +5,7 @@ import reflex as rx
 from ..theme import BORDER, Color, RADIUS_MD
 from ..utils.images import display_cover
 from ..utils.posts import Post
-
-
-def _tag_pill(tag: str) -> rx.Component:
-    return rx.box(
-        rx.text(tag, size="1", weight="medium", color=Color.accent),
-        padding_x="0.6rem",
-        padding_y="0.2rem",
-        border_radius="999px",
-        background=Color.accent_soft,
-    )
+from .tag_pill import tag_pill
 
 
 def post_card(post: Post, lazy: bool = False, heading: str = "h3") -> rx.Component:
@@ -55,7 +46,7 @@ def post_card(post: Post, lazy: bool = False, heading: str = "h3") -> rx.Compone
                     },
                 ),
                 rx.flex(
-                    *[_tag_pill(t) for t in post.tags],
+                    *[tag_pill(t) for t in post.tags],
                     gap="0.5rem",
                     margin_top="0.9rem",
                     wrap="wrap",
