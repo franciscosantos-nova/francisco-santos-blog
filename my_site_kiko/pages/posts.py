@@ -7,6 +7,10 @@ from ..components.post_card import post_card
 from ..theme import Color, Spacing, bp
 from ..utils.posts import get_all_posts
 
+# Three rows, what a tall screen can show when the page opens. The covers of the
+# rest load on scroll.
+ON_SCREEN = 9
+
 
 def posts() -> rx.Component:
     all_posts = get_all_posts()
@@ -30,7 +34,7 @@ def posts() -> rx.Component:
         ),
         rx.box(
             rx.grid(
-                *[post_card(p) for p in all_posts],
+                *[post_card(p, lazy=i >= ON_SCREEN) for i, p in enumerate(all_posts)],
                 columns=bp("1", "1", "3"),
                 gap="1.5rem",
                 width="100%",

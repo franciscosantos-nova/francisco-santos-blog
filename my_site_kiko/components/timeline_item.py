@@ -3,9 +3,10 @@
 import reflex as rx
 
 from ..theme import Color, RADIUS_SM
+from ..utils.images import JOURNEY_WIDTH, display_image
 
 
-def timeline_item(milestone: dict, is_last: bool = False) -> rx.Component:
+def timeline_item(milestone: dict, is_last: bool = False, lazy: bool = False) -> rx.Component:
     rail_children = [
         rx.box(
             width="10px",
@@ -36,7 +37,8 @@ def timeline_item(milestone: dict, is_last: bool = False) -> rx.Component:
     if milestone.get("image"):
         content_children.append(
             rx.image(
-                src=milestone["image"],
+                src=display_image(milestone["image"], JOURNEY_WIDTH),
+                loading="lazy" if lazy else None,
                 width="100%",
                 max_width="420px",
                 border_radius=RADIUS_SM,

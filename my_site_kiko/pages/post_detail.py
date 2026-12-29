@@ -7,11 +7,13 @@ dependency on State, so it works without a live backend. The dynamic
 match any known post.
 """
 
+import json
+
 import reflex as rx
 
 from ..components.layout import page_shell
 from ..theme import Color, RADIUS_MD, Spacing
-from ..utils.images import display_cover
+from ..utils.images import display_cover, images_in, with_web_images
 from ..utils.posts import Post
 
 
@@ -25,7 +27,17 @@ def _tag_pill(tag: str) -> rx.Component:
     )
 
 
+def _loading(content: str) -> rx.Var:
+    """Load images on scroll, except the first, which can be visible at the start.
+
+    `props` is what the Markdown renderer passes to each image.
+    """
+    first = next(iter(images_in(content)), "")
+    return rx.Var(f"(props.src === {json.dumps(first)} ? 'eager' : 'lazy')")
+
+
 def _post_body(post: Post) -> rx.Component:
+    content = with_web_images(post.content)
     return rx.box(
         rx.box(
             rx.flex(
@@ -58,13 +70,14 @@ def _post_body(post: Post) -> rx.Component:
         if post.cover
         else None,
         rx.markdown(
-            post.content,
+            content,
             use_math=False,
             use_katex=False,
             class_name="post-content",
             component_map={
                 "img": lambda value: rx.image(
                     value,
+                    loading=_loading(content),
                     width="100%",
                     border_radius=RADIUS_MD,
                     margin_y="1.5em",

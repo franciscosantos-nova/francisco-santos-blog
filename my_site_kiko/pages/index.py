@@ -6,6 +6,7 @@ from ..components.layout import page_shell
 from ..components.post_card import post_card
 from ..config import SITE
 from ..theme import Color, RADIUS_MD, Spacing, bp
+from ..utils.images import profile_photo
 from ..utils.posts import get_all_posts
 
 
@@ -58,7 +59,7 @@ def _hero() -> rx.Component:
             flex="1",
         ),
         rx.image(
-            src=SITE["profile_image"],
+            src=profile_photo(),
             width=bp("140px", "180px", "260px"),
             height=bp("140px", "180px", "260px"),
             object_fit="cover",

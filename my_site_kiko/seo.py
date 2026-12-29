@@ -9,6 +9,7 @@ from urllib.parse import quote
 import reflex as rx
 
 from .config import SITE
+from .utils.images import PROFILE_PREVIEW
 
 
 def absolute_url(path: str) -> str:
@@ -21,7 +22,7 @@ def page_meta(
     route: str,
     title: str,
     description: str,
-    image: str = SITE["profile_image"],
+    image: str = PROFILE_PREVIEW,
     og_type: str = "website",
     og_title: str | None = None,
 ) -> dict:

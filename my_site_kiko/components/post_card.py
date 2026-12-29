@@ -17,12 +17,13 @@ def _tag_pill(tag: str) -> rx.Component:
     )
 
 
-def post_card(post: Post) -> rx.Component:
+def post_card(post: Post, lazy: bool = False) -> rx.Component:
     return rx.link(
         rx.box(
             rx.box(
                 rx.image(
                     src=display_cover(post),
+                    loading="lazy" if lazy else None,
                     width="100%",
                     height="180px",
                     object_fit="cover",

@@ -7,6 +7,10 @@ from ..components.timeline_item import timeline_item
 from ..data.journey import MILESTONES
 from ..theme import Color, Spacing, bp
 
+# Milestones a tall screen can show when the page opens; the images of the rest
+# load on scroll.
+ON_SCREEN = 4
+
 
 def journey() -> rx.Component:
     return page_shell(
@@ -29,7 +33,7 @@ def journey() -> rx.Component:
         ),
         rx.box(
             *[
-                timeline_item(m, is_last=(i == len(MILESTONES) - 1))
+                timeline_item(m, is_last=(i == len(MILESTONES) - 1), lazy=i >= ON_SCREEN)
                 for i, m in enumerate(MILESTONES)
             ],
             width="100%",

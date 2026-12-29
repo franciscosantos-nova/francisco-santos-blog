@@ -2,7 +2,8 @@
 
     python scripts/build_site.py
 
-1. Makes a 1200x630 preview image and a compressed cover for every post.
+1. Makes the preview images, and smaller versions of the heavy ones: covers, the
+   profile photo, and the images in posts and on the Journey page.
 2. Runs `reflex export` with prerendering, one HTML file per route.
 3. Turns the prerendered not-found page into 404.html.
 4. Removes images that no page uses.
@@ -28,14 +29,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from my_site_kiko.config import SITE  # noqa: E402
+from my_site_kiko.data.journey import MILESTONES  # noqa: E402
 from my_site_kiko.pages.not_found import NOT_FOUND_ROUTE  # noqa: E402
 from my_site_kiko.seo import absolute_url  # noqa: E402
 from my_site_kiko.utils.images import (  # noqa: E402
     DEFAULT_COVER,
     GENERATED_DIR,
+    JOURNEY_WIDTH,
+    POST_WIDTH,
+    PROFILE_PHOTO,
+    PROFILE_PREVIEW,
     asset_file,
     compressed_cover,
+    images_in,
     og_image,
+    web_image,
 )
 from my_site_kiko.utils.posts import Post, get_all_posts  # noqa: E402
 
@@ -44,10 +52,15 @@ FAILED_DIR = BUILD_DIR.with_name("failed")
 
 OG_SIZE = (1200, 630)
 OG_MAX_BYTES = 300_000
-# Covers heavier than this are compressed for the site, to this width at most.
-COVER_MAX_BYTES = 300_000
+# Images heavier than this are compressed for the site. Covers, to this width at most.
+MAX_BYTES = 300_000
 COVER_WIDTH = 1600
 IMAGE_SUFFIXES = {".avif", ".gif", ".ico", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+
+# Twice the 260px the profile photo is shown at.
+PROFILE_SIZE = 520
+# Keeps the whole face, with room above it, in the wide preview.
+PROFILE_CENTER = (0.5, 0.4)
 
 # The navbar, footer and Reflex badge alone are about 15 words.
 MIN_WORDS = 40
@@ -150,12 +163,42 @@ def make_post_images() -> None:
         save_jpeg(ImageOps.fit(image, OG_SIZE), og_image(post), OG_MAX_BYTES)
 
         is_svg = source.suffix.lower() == ".svg"
-        is_large = source.stat().st_size > COVER_MAX_BYTES
+        is_large = source.stat().st_size > MAX_BYTES
         if is_large and not is_svg:
             if image.width > COVER_WIDTH:
                 height = round(image.height * COVER_WIDTH / image.width)
                 image = image.resize((COVER_WIDTH, height))
             save_jpeg(image, compressed_cover(post))
+
+
+def make_profile_images() -> None:
+    image = open_flat(asset_file(SITE["profile_image"]))
+    preview = ImageOps.fit(image, OG_SIZE, centering=PROFILE_CENTER)
+    save_jpeg(preview, PROFILE_PREVIEW, OG_MAX_BYTES)
+    scale = PROFILE_SIZE / min(image.size)
+    save_jpeg(image.resize([round(side * scale) for side in image.size]), PROFILE_PHOTO)
+
+
+def content_images() -> list[tuple[str, int]]:
+    """Images on the Journey page and in posts, and the width each needs."""
+    journey = [(m["image"], JOURNEY_WIDTH) for m in MILESTONES if m["image"]]
+    return journey + [(p, POST_WIDTH) for post in get_all_posts() for p in images_in(post.content)]
+
+
+def make_web_images(wanted: list[tuple[str, int]]) -> None:
+    for path, width in dict.fromkeys(wanted):
+        source = asset_file(path)
+        # verify() reports an image that doesn't exist.
+        if not source.is_file() or source.stat().st_size <= MAX_BYTES:
+            continue
+        if source.suffix.lower() in (".svg", ".gif"):
+            continue
+        image = open_flat(source)
+        if image.width > width:
+            image = image.resize((width, round(image.height * width / image.width)))
+        target = asset_file(web_image(path, width))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target, "WEBP", quality=85, method=6)
 
 
 def export() -> None:
@@ -317,6 +360,8 @@ def fail(errors: list[str]) -> int:
 
 def main() -> int:
     make_post_images()
+    make_profile_images()
+    make_web_images(content_images())
     export()
     if not html_file(absolute_url(NOT_FOUND_ROUTE)).is_file():
         return fail(

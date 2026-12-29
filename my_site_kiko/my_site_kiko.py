@@ -20,7 +20,7 @@ from .pages.rwa_scorecard_token import (
 )
 from .seo import absolute_url, page_meta
 from .theme import Color, FONT_FAMILY, GOOGLE_FONT_STYLESHEET
-from .utils.images import og_image
+from .utils.images import PROFILE_PREVIEW, og_image
 from .utils.posts import get_all_posts
 
 app = rx.App(
@@ -165,7 +165,7 @@ for _route in ("404", NOT_FOUND_ROUTE):
         route=_route,
         title=f"Page not found — {SITE['name']}",
         description="There is nothing at this address.",
-        image=absolute_url(SITE["profile_image"]),
+        image=absolute_url(PROFILE_PREVIEW),
         meta=[{"name": "robots", "content": "noindex"}],
         context={"sitemap": None},
     )

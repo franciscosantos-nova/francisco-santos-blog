@@ -11,7 +11,8 @@ def folders(tmp_path, monkeypatch):
     (build / "index.html").write_text("shell", encoding="utf-8")
     monkeypatch.setattr(build_site, "BUILD_DIR", build)
     monkeypatch.setattr(build_site, "FAILED_DIR", tmp_path / "failed")
-    monkeypatch.setattr(build_site, "make_post_images", lambda: None)
+    for step in ("make_post_images", "make_profile_images", "make_web_images"):
+        monkeypatch.setattr(build_site, step, lambda *args: None)
     monkeypatch.setattr(build_site, "export", lambda: None)
     return tmp_path
 
